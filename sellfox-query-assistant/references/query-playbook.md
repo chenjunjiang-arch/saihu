@@ -12,12 +12,13 @@
 
 ## Required Query Flow
 
-1. Confirm report category or report ID.
-2. Confirm time range. Do not infer a default when absent.
-3. Confirm dimension and filters.
-4. Make a tiny field-probe call first for unfamiliar reports: `page_no=1`, `page_size=5` or `20`.
-5. Inspect available fields and null counts before pulling many pages.
-6. For large results, aggregate page by page and return only summary/ranked tables.
+1. Recommend the most likely report category first, using the user's metric/object words to keep the menu narrow.
+2. Confirm report category or report ID. If the user gives no report ID/name, show only reports in the chosen category that match the stated object/dimension.
+3. Confirm time range. Do not infer a default when absent.
+4. Confirm dimension and filters.
+5. Make a tiny field-probe call first for unfamiliar reports: `page_no=1`, `page_size=5` or `20`.
+6. Inspect available fields and null counts before pulling many pages.
+7. For large results, aggregate page by page and return only summary/ranked tables.
 
 ## Custom Report Rules
 

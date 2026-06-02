@@ -1,0 +1,15 @@
+interface:
+  display_name: "赛狐 MCP 查询助手"
+  short_description: "赛狐报表索引、维度确认和低 token 查询流程"
+  default_prompt: "Use $sellfox-query-assistant to plan and run a Sellfox MCP report query with the right report type, dimension, filters, and compact summary."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "sellfox"
+      description: "Sellfox MCP server for shops, orders, listings, and custom reports."
+      transport: "streamable_http"
+      url: "https://api-mcp.sellfox.com/mcp"
+
+policy:
+  allow_implicit_invocation: true
